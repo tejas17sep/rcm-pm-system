@@ -70,10 +70,16 @@
     <tbody id="mismatchesBody"></tbody>
   </table>
 
-  <h2>Patient Claims</h2>
+  <h2>Patient Claims <span style="font-size:13px;color:#94a3b8;font-weight:400;">(click a row to load line items)</span></h2>
   <table>
     <thead><tr><th>Claim ID</th><th>Type</th><th>Service Date</th><th>Total</th><th>Plan</th><th>Patient</th><th>Flags</th></tr></thead>
     <tbody id="claimsBody"></tbody>
+  </table>
+
+  <h2>Claim Line Items <span id="selectedClaimLabel" style="font-size:13px;color:#94a3b8;font-weight:400;">(click a claim row)</span></h2>
+  <table>
+    <thead><tr><th>NDC</th><th>Medication</th><th>Qty</th><th>Days Supply</th><th>RxNorm</th></tr></thead>
+    <tbody id="claimItemsBody"></tbody>
   </table>
 
   <h2>Recent Ingest Errors</h2>
@@ -196,6 +202,7 @@
         tr.onclick = () => {
           highlightedClaimId = id;
           renderClaims();
+          loadClaimItems(row.claim_id ?? row.id ?? id, id);
           document.getElementById("claimsBody").scrollIntoView({ behavior: "smooth", block: "nearest" });
         };
         mmBody.appendChild(tr);
@@ -236,6 +243,42 @@
       renderClaims();
     }
 
+    async function loadClaimItems(claimId, labelText) {
+      const label = document.getElementById("selectedClaimLabel");
+      const body = document.getElementById("claimItemsBody");
+      label.textContent = `(${labelText || claimId})`;
+      body.innerHTML = "";
+      try {
+        const data = await fetchJson(`/claims/${encodeURIComponent(claimId)}/items`);
+        const items = Array.isArray(data) ? data : (data.items || []);
+        if (!items.length) {
+          const tr = document.createElement("tr");
+          const td = cell("No line items recorded for this claim.");
+          td.colSpan = 5;
+          tr.appendChild(td);
+          body.appendChild(tr);
+          return;
+        }
+        items.forEach((it) => {
+          const tr = document.createElement("tr");
+          tr.append(
+            cell(it.ndc_code),
+            cell(it.medication_name),
+            cell(it.quantity),
+            cell(it.days_supply),
+            cell(it.rxnorm_code)
+          );
+          body.appendChild(tr);
+        });
+      } catch (err) {
+        const tr = document.createElement("tr");
+        const td = cell(`Failed to load items: ${err.message}`);
+        td.colSpan = 5;
+        tr.appendChild(td);
+        body.appendChild(tr);
+      }
+    }
+
     function renderClaims() {
       const filter = document.getElementById("claimFilter").value;
       const body = document.getElementById("claimsBody");
@@ -250,6 +293,7 @@
         .forEach((c) => {
           const id = c.source_record_id || c.id || "";
           const tr = document.createElement("tr");
+          tr.classList.add("clickable");
           if (highlightedClaimId && id === highlightedClaimId) tr.classList.add("highlight");
           tr.append(
             cell(id),
@@ -260,6 +304,11 @@
             cell(c.patient_paid ?? ""),
             flagsCell(c.data_quality_flags || c.flags)
           );
+          tr.onclick = () => {
+            highlightedClaimId = id;
+            renderClaims();
+            loadClaimItems(c.id ?? id, id);
+          };
           body.appendChild(tr);
         });
     }

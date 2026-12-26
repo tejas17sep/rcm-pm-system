@@ -178,3 +178,36 @@ def list_audit_patients(limit: int = Query(default=50, ge=1, le=200)):
         for r in rows
     ]
     return {"patients": patients}
+
+
+@router.get("/claims/{claim_id}/items")
+def claim_items(claim_id: str):
+    with get_conn() as conn:
+        with conn.cursor(row_factory=dict_row) as cur:
+            claim = cur.execute(
+                """
+                SELECT id, source_record_id
+                FROM claims
+                WHERE id::text = %s OR source_record_id = %s
+                """,
+                (claim_id, claim_id),
+            ).fetchone()
+            if not claim:
+                raise HTTPException(status_code=404, detail="claim not found")
+
+            items = cur.execute(
+                """
+                SELECT *
+                FROM claim_items
+                WHERE claim_id = %s
+                ORDER BY id
+                """,
+                (claim["id"],),
+            ).fetchall()
+    return jsonable_encoder(
+        {
+            "claim_id": str(claim["id"]),
+            "source_record_id": claim["source_record_id"],
+            "items": items,
+        }
+    )
