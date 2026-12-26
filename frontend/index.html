@@ -151,7 +151,7 @@
 
     async function loadPatients() {
       try {
-        const rows = await fetchJson("/patients");
+        const rows = await fetchJson("/audit/patients");
         const list = Array.isArray(rows) ? rows : (rows.patients || []);
         const sel = document.getElementById("patientSelect");
         const current = patientId();
@@ -171,7 +171,7 @@
     }
 
     async function loadSummary() {
-      const summary = await fetchJson("/summary");
+      const summary = await fetchJson("/audit/summary");
       const counts = summary.counts || summary;
       const cards = document.getElementById("counts");
       cards.innerHTML = "";
@@ -223,7 +223,7 @@
       body.innerHTML = "";
       if (!pid) return;
       try {
-        const data = await fetchJson(`/coverages?patient_id=${encodeURIComponent(pid)}`);
+        const data = await fetchJson(`/audit/coverages?patient_id=${encodeURIComponent(pid)}`);
         const rows = Array.isArray(data) ? data : (data.coverages || []);
         rows.forEach((c) => {
           const tr = document.createElement("tr");
@@ -238,7 +238,7 @@
     async function loadClaims() {
       const pid = patientId();
       if (!pid) return;
-      const data = await fetchJson(`/patients/${encodeURIComponent(pid)}/claims`);
+      const data = await fetchJson(`/audit/patients/${encodeURIComponent(pid)}/claims`);
       latestClaims = Array.isArray(data) ? data : (data.claims || []);
       renderClaims();
     }
@@ -249,7 +249,7 @@
       label.textContent = `(${labelText || claimId})`;
       body.innerHTML = "";
       try {
-        const data = await fetchJson(`/claims/${encodeURIComponent(claimId)}/items`);
+        const data = await fetchJson(`/audit/claims/${encodeURIComponent(claimId)}/items`);
         const items = Array.isArray(data) ? data : (data.items || []);
         if (!items.length) {
           const tr = document.createElement("tr");
@@ -316,7 +316,7 @@
     async function runIngest() {
       setStatus("Ingesting...");
       try {
-        await fetchJson("/ingest/cms", { method: "POST" });
+        await fetchJson("/audit/ingest/cms", { method: "POST" });
         await loadAll();
         setStatus("Ingest complete");
       } catch (err) {
