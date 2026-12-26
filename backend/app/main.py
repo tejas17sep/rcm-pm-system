@@ -18,8 +18,8 @@ app.add_middleware(
 def health():
     with get_conn() as conn:
         with conn.cursor() as cur:
-            cur.execute("SELECT 1")
-            cur.fetchone()
-    return {"status": "ok", "database": "rcm_pm"}
+            cur.execute("SELECT current_database()")
+            db_name = cur.fetchone()[0]
+    return {"status": "ok", "database": db_name}
 
 app.include_router(audit_router)
