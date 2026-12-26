@@ -1,0 +1,620 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "synth-patient-0006",
+        "identifier": [
+          {
+            "system": "https://bluebutton.cms.gov/resources/identifier/bene-id",
+            "value": "-20140000010006"
+          }
+        ],
+        "name": [
+          {
+            "family": "TestBene6",
+            "given": [
+              "Synthetic"
+            ]
+          }
+        ],
+        "birthDate": "1958-04-12"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Coverage",
+        "id": "part-a--20140000010006",
+        "status": "active",
+        "type": {
+          "coding": [
+            {
+              "code": "SUBSIDIZ"
+            }
+          ]
+        },
+        "period": {
+          "start": "2020-01-01"
+        },
+        "beneficiary": {
+          "reference": "Patient/synth-patient-0006"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Coverage",
+        "id": "part-b--20140000010006",
+        "status": "active",
+        "type": {
+          "coding": [
+            {
+              "code": "SUBSIDIZ"
+            }
+          ]
+        },
+        "period": {
+          "start": "2020-01-01"
+        },
+        "beneficiary": {
+          "reference": "Patient/synth-patient-0006"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Coverage",
+        "id": "part-c--20140000010006",
+        "status": "active",
+        "type": {
+          "coding": [
+            {
+              "code": "SUBSIDIZ"
+            }
+          ]
+        },
+        "period": {
+          "start": "2020-01-01"
+        },
+        "beneficiary": {
+          "reference": "Patient/synth-patient-0006"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Coverage",
+        "id": "part-d--20140000010006",
+        "status": "active",
+        "type": {
+          "coding": [
+            {
+              "code": "SUBSIDIZ"
+            }
+          ]
+        },
+        "period": {
+          "start": "2020-01-01"
+        },
+        "beneficiary": {
+          "reference": "Patient/synth-patient-0006"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ExplanationOfBenefit",
+        "id": "pde-0006-00",
+        "patient": {
+          "reference": "Patient/synth-patient-0006"
+        },
+        "billablePeriod": {
+          "start": "2025-01-15"
+        },
+        "total": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "code": "submitted"
+                }
+              ]
+            },
+            "amount": {
+              "value": 37.14
+            }
+          }
+        ],
+        "payment": {
+          "amount": {
+            "value": 37.14
+          }
+        },
+        "benefitBalance": [
+          {
+            "financial": [
+              {
+                "usedMoney": {
+                  "value": 0.0
+                }
+              }
+            ]
+          }
+        ],
+        "item": [
+          {
+            "productOrService": {
+              "coding": [
+                {
+                  "system": "http://hl7.org/fhir/sid/ndc",
+                  "code": "000919-23-41"
+                }
+              ]
+            },
+            "quantity": {
+              "value": 30
+            }
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ExplanationOfBenefit",
+        "id": "pde-0006-01",
+        "patient": {
+          "reference": "Patient/synth-patient-0006"
+        },
+        "billablePeriod": {
+          "start": "2025-02-15"
+        },
+        "total": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "code": "submitted"
+                }
+              ]
+            },
+            "amount": {
+              "value": 57.8
+            }
+          }
+        ],
+        "payment": {
+          "amount": {
+            "value": 57.8
+          }
+        },
+        "benefitBalance": [
+          {
+            "financial": [
+              {
+                "usedMoney": {
+                  "value": 0.0
+                }
+              }
+            ]
+          }
+        ],
+        "item": [
+          {
+            "productOrService": {
+              "coding": [
+                {
+                  "system": "http://hl7.org/fhir/sid/ndc",
+                  "code": "000385-69-41"
+                }
+              ]
+            },
+            "quantity": {
+              "value": 30
+            }
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ExplanationOfBenefit",
+        "id": "pde-0006-02",
+        "patient": {
+          "reference": "Patient/synth-patient-0006"
+        },
+        "billablePeriod": {
+          "start": "2025-03-15"
+        },
+        "total": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "code": "submitted"
+                }
+              ]
+            },
+            "amount": {
+              "value": 114.7
+            }
+          }
+        ],
+        "payment": {
+          "amount": {
+            "value": 0.0
+          }
+        },
+        "benefitBalance": [
+          {
+            "financial": [
+              {
+                "usedMoney": {
+                  "value": 134.7
+                }
+              }
+            ]
+          }
+        ],
+        "item": [
+          {
+            "productOrService": {
+              "coding": [
+                {
+                  "system": "http://hl7.org/fhir/sid/ndc",
+                  "code": "000956-11-21"
+                }
+              ]
+            },
+            "quantity": {
+              "value": 30
+            }
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ExplanationOfBenefit",
+        "id": "pde-0006-03",
+        "patient": {
+          "reference": "Patient/synth-patient-0006"
+        },
+        "billablePeriod": {
+          "start": "2025-04-15"
+        },
+        "total": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "code": "submitted"
+                }
+              ]
+            },
+            "amount": {
+              "value": 52.42
+            }
+          }
+        ],
+        "payment": {
+          "amount": {
+            "value": 52.42
+          }
+        },
+        "benefitBalance": [
+          {
+            "financial": [
+              {
+                "usedMoney": {
+                  "value": 0.0
+                }
+              }
+            ]
+          }
+        ],
+        "item": [
+          {
+            "productOrService": {
+              "coding": [
+                {
+                  "system": "http://hl7.org/fhir/sid/ndc",
+                  "code": "000985-61-17"
+                }
+              ]
+            },
+            "quantity": {
+              "value": 30
+            }
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ExplanationOfBenefit",
+        "id": "pde-0006-04",
+        "patient": {
+          "reference": "Patient/synth-patient-0006"
+        },
+        "billablePeriod": {
+          "start": "2025-05-15"
+        },
+        "total": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "code": "submitted"
+                }
+              ]
+            },
+            "amount": {
+              "value": 100.27
+            }
+          }
+        ],
+        "payment": {
+          "amount": {
+            "value": 100.27
+          }
+        },
+        "benefitBalance": [
+          {
+            "financial": [
+              {
+                "usedMoney": {
+                  "value": 10.0
+                }
+              }
+            ]
+          }
+        ],
+        "item": [
+          {
+            "productOrService": {
+              "coding": [
+                {
+                  "system": "http://hl7.org/fhir/sid/ndc",
+                  "code": "000392-64-99"
+                }
+              ]
+            },
+            "quantity": {
+              "value": 90
+            }
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ExplanationOfBenefit",
+        "id": "pde-0006-05",
+        "patient": {
+          "reference": "Patient/synth-patient-0006"
+        },
+        "billablePeriod": {
+          "start": "2025-06-15"
+        },
+        "total": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "code": "submitted"
+                }
+              ]
+            },
+            "amount": {
+              "value": 238.97
+            }
+          }
+        ],
+        "payment": {
+          "amount": {
+            "value": 238.97
+          }
+        },
+        "benefitBalance": [
+          {
+            "financial": [
+              {
+                "usedMoney": {
+                  "value": 10.0
+                }
+              }
+            ]
+          }
+        ],
+        "item": [
+          {
+            "productOrService": {
+              "coding": [
+                {
+                  "system": "http://hl7.org/fhir/sid/ndc",
+                  "code": "000322-17-84"
+                }
+              ]
+            },
+            "quantity": {
+              "value": 90
+            }
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ExplanationOfBenefit",
+        "id": "pde-0006-06",
+        "patient": {
+          "reference": "Patient/synth-patient-0006"
+        },
+        "billablePeriod": {
+          "start": "2025-07-15"
+        },
+        "total": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "code": "submitted"
+                }
+              ]
+            },
+            "amount": {
+              "value": 136.99
+            }
+          }
+        ],
+        "payment": {
+          "amount": {
+            "value": 109.59
+          }
+        },
+        "benefitBalance": [
+          {
+            "financial": [
+              {
+                "usedMoney": {
+                  "value": 47.4
+                }
+              }
+            ]
+          }
+        ],
+        "item": [
+          {
+            "productOrService": {
+              "coding": [
+                {
+                  "system": "http://hl7.org/fhir/sid/ndc",
+                  "code": "000588-74-77"
+                }
+              ]
+            },
+            "quantity": {
+              "value": 30
+            }
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ExplanationOfBenefit",
+        "id": "pde-0006-07",
+        "patient": {
+          "reference": "Patient/synth-patient-0006"
+        },
+        "billablePeriod": {
+          "start": "2025-08-15"
+        },
+        "total": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "code": "submitted"
+                }
+              ]
+            },
+            "amount": {
+              "value": 27.8
+            }
+          }
+        ],
+        "payment": {
+          "amount": {
+            "value": 0.0
+          }
+        },
+        "benefitBalance": [
+          {
+            "financial": [
+              {
+                "usedMoney": {
+                  "value": 27.8
+                }
+              }
+            ]
+          }
+        ],
+        "item": [
+          {
+            "productOrService": {
+              "coding": [
+                {
+                  "system": "http://hl7.org/fhir/sid/ndc",
+                  "code": "000170-86-18"
+                }
+              ]
+            },
+            "quantity": {
+              "value": 90
+            }
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ExplanationOfBenefit",
+        "id": "pde-0006-08",
+        "patient": {
+          "reference": "Patient/synth-patient-0006"
+        },
+        "billablePeriod": {
+          "start": "2025-09-15"
+        },
+        "total": [
+          {
+            "category": {
+              "coding": [
+                {
+                  "code": "submitted"
+                }
+              ]
+            },
+            "amount": {
+              "value": 208.91
+            }
+          }
+        ],
+        "payment": {
+          "amount": {
+            "value": 208.91
+          }
+        },
+        "benefitBalance": [
+          {
+            "financial": [
+              {
+                "usedMoney": {
+                  "value": 20.0
+                }
+              }
+            ]
+          }
+        ],
+        "item": [
+          {
+            "productOrService": {
+              "coding": [
+                {
+                  "system": "http://hl7.org/fhir/sid/ndc",
+                  "code": "000352-84-86"
+                }
+              ]
+            },
+            "quantity": {
+              "value": 30
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

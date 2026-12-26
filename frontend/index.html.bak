@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RCM PM Audit Console</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 24px; background: #0f172a; color: #e2e8f0; }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 14px; }
+    .card .k { font-size: 12px; color: #94a3b8; text-transform: uppercase; }
+    .card .v { font-size: 24px; font-weight: 700; margin-top: 4px; }
+    input, button { background: #1e293b; color: #f8fafc; border: 1px solid #475569; border-radius: 8px; padding: 8px 12px; }
+    button { cursor: pointer; background: #2563eb; border-color: #3b82f6; font-weight: 600; }
+    button.secondary { background: #334155; border-color: #475569; }
+    table { width: 100%; border-collapse: collapse; background: #1e293b; border-radius: 10px; overflow: hidden; margin-bottom: 20px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid #334155; text-align: left; font-size: 14px; }
+    th { background: #0b1220; color: #94a3b8; }
+    .flag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; background: #7f1d1d; color: #fecaca; }
+    .ok { color: #86efac; }
+  </style>
+</head>
+<body>
+  <h1>RCM PM Audit Console</h1>
+  <div class="row">
+    <input id="apiBase" value="http://127.0.0.1:8000" size="26" />
+    <input id="patientId" value="-20140000010000" size="22" />
+    <button onclick="loadAll()">Refresh Audit</button>
+    <button class="secondary" onclick="runIngest()">Re-run CMS Ingest</button>
+    <span id="status" class="ok"></span>
+  </div>
+
+  <div class="cards" id="counts"></div>
+
+  <h2>Coverages</h2>
+  <table>
+    <thead><tr><th>Part</th><th>Status</th><th>Start Date</th><th>Source Record ID</th></tr></thead>
+    <tbody id="coveragesBody"></tbody>
+  </table>
+
+  <h2>Cost Mismatches</h2>
+  <table>
+    <thead><tr><th>Claim</th><th>Total</th><th>Plan Paid</th><th>Patient Paid</th><th>Flags</th></tr></thead>
+    <tbody id="mismatchesBody"></tbody>
+  </table>
+
+  <h2>Patient Claims</h2>
+  <div id="patientMeta" style="margin-bottom:10px;color:#cbd5e1;"></div>
+  <table>
+    <thead><tr><th>Claim ID</th><th>Service Date</th><th>Total</th><th>Plan</th><th>Patient</th><th>NDC / Qty</th><th>Flags</th></tr></thead>
+    <tbody id="claimsBody"></tbody>
+  </table>
+
+  <script>
+    const base = () => document.getElementById("apiBase").value.replace(/\/+$/, "");
+    const setStatus = (msg) => { document.getElementById("status").textContent = msg; };
+
+    async function runIngest() {
+      setStatus("Ingesting...");
+      const res = await fetch(`${base()}/audit/ingest/cms`, { method: "POST" });
+      const data = await res.json();
+      setStatus(res.ok ? `Ingested: ${JSON.stringify(data)}` : `Error: ${res.status}`);
+      await loadAll();
+    }
+
+    async function loadAll() {
+      const pid = encodeURIComponent(document.getElementById("patientId").value.trim());
+      const [sumRes, covRes, patRes] = await Promise.all([
+        fetch(`${base()}/audit/summary`),
+        fetch(`${base()}/audit/coverages?patient_id=${pid}`),
+        fetch(`${base()}/audit/patients/${pid}/claims`),
+      ]);
+
+      const summary = await sumRes.json();
+      const coverages = await covRes.json();
+      const patientData = patRes.ok ? await patRes.json() : null;
+
+      document.getElementById("counts").innerHTML = Object.entries(summary.counts || {})
+        .map(([k, v]) => `<div class="card"><div class="k">${k}</div><div class="v">${v}</div></div>`)
+        .join("");
+
+      document.getElementById("coveragesBody").innerHTML = (coverages.coverages || [])
+        .map(c => `<tr><td>${c.part_label || c.part_type}</td><td>${c.status}</td><td>${c.start_date || "-"}</td><td>${c.source_record_id}</td></tr>`)
+        .join("");
+
+      document.getElementById("mismatchesBody").innerHTML = (summary.cost_mismatches || [])
+        .map(m => `<tr>
+          <td>${m.source_record_id}</td><td>${m.total_cost}</td><td>${m.plan_paid}</td><td>${m.patient_paid}</td>
+          <td>${(m.data_quality_flags || []).map(f => `<span class="flag">${f}</span>`).join(" ") || "-"}</td>
+        </tr>`)
+        .join("");
+
+      if (!patientData) {
+        document.getElementById("patientMeta").textContent = `Patient lookup failed (${patRes.status})`;
+        document.getElementById("claimsBody").innerHTML = "";
+        return;
+      }
+
+      const p = patientData.patient;
+      const pFlags = (p.data_quality_flags || []).map(f => `<span class="flag">${f}</span>`).join(" ");
+      document.getElementById("patientMeta").innerHTML =
+        `<strong>${p.full_name}</strong> (${p.source_record_id}) · DOB: ${p.birth_date} · Deceased: ${p.deceased_date || "-"} ${pFlags}`;
+
+      document.getElementById("claimsBody").innerHTML = (patientData.claims || []).map(cl => {
+        const items = (cl.items || []).map(i => `${i.ndc_code || "-"} (${i.quantity ?? "-"})`).join(", ");
+        const flags = (cl.data_quality_flags || []).map(f => `<span class="flag">${f}</span>`).join(" ") || "-";
+        return `<tr>
+          <td>${cl.source_record_id}</td><td>${cl.service_date || "-"}</td><td>${cl.total_cost}</td>
+          <td>${cl.plan_paid}</td><td>${cl.patient_paid}</td><td>${items || "-"}</td><td>${flags}</td>
+        </tr>`;
+      }).join("");
+      setStatus("Synced");
+    }
+
+    loadAll();
+  </script>
+</body>
+</html>
